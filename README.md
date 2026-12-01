@@ -8,11 +8,11 @@ Nuxt3-Blog 是一个基于 Nuxt3 框架开发的个人博客平台，专为介�
 
 ## GitHub Pages
 
-静态部署由 `.github/workflows/deploy-pages.yml` 完成。项目页地址为：
+静态部署由 `.github/workflows/deploy-pages.yml` 完成。用户主页地址为：
 
-[https://FEsujian.github.io/nuxt3-blog/](https://FEsujian.github.io/nuxt3-blog/)
+[https://fesujian.github.io/](https://fesujian.github.io/)
 
-构建时通过 `NUXT_APP_BASE_URL` 自动设置 `/nuxt3-blog/` 路径前缀。联系表单改为打开本机邮件客户端，避免在静态站点中暴露服务器凭据。
+部署在 `FEsujian.github.io` 仓库时，路径前缀自动使用 `/`。联系表单改为打开本机邮件客户端，避免在静态站点中暴露服务器凭据。
 
 ## 项目截图
 
