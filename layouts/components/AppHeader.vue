@@ -2,7 +2,7 @@
     <div class="flex items-center justify-between px-2 md:px-10 py-4 relative app-header">
         <!-- Left Logo -->
         <NuxtLinkLocale to="/" class="flex items-center space-x-2 cursor-pointer ">
-            <img src="/assets/images/logo.svg" alt="Blog Logo" class="h-8 w-8">
+            <img :src="logoUrl" alt="Blog Logo" class="h-8 w-8">
             <span class="font-bold text-2xl">FEsujian</span>
         </NuxtLinkLocale>
 
@@ -51,6 +51,7 @@
 
 <script setup>
 import ContactModal from '@/components/ContactModal/index.vue';
+import logoUrl from '~/assets/images/logo.svg';
 
 const ContactModalRef = ref()
 const openContactModal = () => {

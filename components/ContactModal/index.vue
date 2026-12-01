@@ -11,7 +11,7 @@
             </div>
             <div class="text-2xl font-bold">{{ $t('contact.title') }}</div>
             <div class="mt-10 w-full md:px-10">
-                <form @submit.prevent="onSubmit">
+                <form @submit.prevent="sendEmail">
                     <div class="form-group">
                         <label for="name">{{ $t('contact.name') }}:</label>
                         <input type="text" id="name" v-model="formData.name" required>
@@ -30,7 +30,7 @@
                             :placeholder="t('contact.projectContent')" rows="5"></textarea>
                     </div>
                     <div class="flex items-center justify-end">
-                        <button type="submit" class="bg-blue-500 hover:bg-blue-600 rounded-lg" @click="sendEmail">{{
+                        <button type="submit" class="bg-blue-500 hover:bg-blue-600 rounded-lg">{{
         $t('contact.send')
                             }}</button>
                     </div>
@@ -52,7 +52,6 @@ const formData = reactive({
     phone: '',
     projectContent: ''
 })
-const { $mail } = useNuxtApp()
 
 // 重置表单
 const resetForm = () => {
@@ -62,31 +61,18 @@ const resetForm = () => {
     formData.projectContent = '';
 };
 
-const sendEmail = async () => {
+const sendEmail = () => {
     // 表单校验
     if (!formData.name || !formData.email || !formData.phone || !formData.projectContent) {
         console.error('请填写所有必填字段');
         return;
     }
-    try {
-        // 发送邮件
-        await $mail.send({
-            from: formData.email,
-            subject: 'FEsujian - 有人向您咨询项目信息',
-            text: `
-                Name: ${formData.name}
-                Email: ${formData.email}
-                Phone: ${formData.phone}
-                Project Content: ${formData.projectContent}
-            `,
-        }).then(() => {
-            closeModal(); // 发送成功后关闭 Modal
-        });
-        console.log('邮件发送成功');
-
-    } catch (error) {
-        console.error('邮件发送失败:', error);
-    }
+    const subject = encodeURIComponent('FEsujian - 有人向您咨询项目信息');
+    const body = encodeURIComponent(
+        `Name: ${formData.name}\nEmail: ${formData.email}\nPhone: ${formData.phone}\nProject Content: ${formData.projectContent}`
+    );
+    window.location.href = `mailto:744929434@qq.com?subject=${subject}&body=${body}`;
+    closeModal();
 }
 
 // emits
@@ -109,15 +95,10 @@ const closeModal = () => {
 const onCancel = () => {
     closeModal();
 };
-// 提交
-const onSubmit = async () => {
-    closeModal();
-};
 defineExpose({
     openModal,
     closeModal,
     onCancel,
-    onSubmit,
 });
 </script>
 

@@ -30,7 +30,7 @@
                 </button>
                 <template #popper>
                     <div class="m-2">
-                        <img src="/assets/images/qrcode.png" style="width: 300px;height: auto;"></img>
+                        <img :src="qrCodeUrl" style="width: 300px;height: auto;"></img>
                     </div>
                 </template>
             </VTooltip>
@@ -70,6 +70,7 @@
 <script setup>
 import { ref, onMounted } from 'vue';
 import { TypedComponent } from "typed-vue3";
+import qrCodeUrl from '~/assets/images/qrcode.png';
 
 const { t } = useI18n();
 const typedStrings = [

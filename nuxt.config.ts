@@ -1,7 +1,11 @@
 /** @format */
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
+const baseURL = process.env.NUXT_APP_BASE_URL || '/';
+
 export default defineNuxtConfig({
+  ssr: true,
+
   devServer: {
     host: '0.0.0.0',
     port: 3001,
@@ -28,22 +32,6 @@ export default defineNuxtConfig({
     'floating-vue/nuxt',
     '@formkit/auto-animate/nuxt',
     '@nuxtjs/strapi',
-    [
-      'nuxt-mail',
-      {
-        message: {
-          to: '744929434@qq.com', // 收件人邮箱
-        },
-        smtp: {
-          host: 'smtp.qq.com', // SMTP 服务器地址
-          port: 25, // SMTP 服务器端口
-          auth: {
-            user: '744929434@qq.com',
-            pass: 'yvutvjifcdbgbeje',
-          },
-        },
-      },
-    ],
   ],
 
   plugins: [
@@ -71,12 +59,22 @@ export default defineNuxtConfig({
   },
 
   app: {
+    baseURL,
     head: {
       charset: 'utf-8',
       viewport: 'width=device-width, initial-scale=1.0',
       title: "FEsujian前端技术",
-      meta: [{ name: 'description', content: "FESujian" }],
+      meta: [{ name: 'description', content: "FEsujian 的个人主页、项目集与简历" }],
+      link: [{ rel: 'icon', type: 'image/x-icon', href: `${baseURL}favicon.ico` }],
     },
+  },
+
+  nitro: {
+    prerender: {
+      crawlLinks: true,
+      failOnError: false,
+      routes: ['/', '/resume', '/about', '/contact']
+    }
   },
 
   colorMode: {

@@ -6,6 +6,14 @@ Nuxt3-Blog 是一个基于 Nuxt3 框架开发的个人博客平台，专为介�
 
 [https://festar.net/](https://festar.net/)
 
+## GitHub Pages
+
+静态部署由 `.github/workflows/deploy-pages.yml` 完成。项目页地址为：
+
+[https://FEsujian.github.io/nuxt3-blog/](https://FEsujian.github.io/nuxt3-blog/)
+
+构建时通过 `NUXT_APP_BASE_URL` 自动设置 `/nuxt3-blog/` 路径前缀。联系表单改为打开本机邮件客户端，避免在静态站点中暴露服务器凭据。
+
 ## 项目截图
 
 [![pkQZ91A.png](https://s21.ax1x.com/2024/05/23/pkQZ91A.png)](https://imgse.com/i/pkQZ91A)

@@ -24,7 +24,7 @@
                 </button>
                 <template #popper>
                     <div class="m-2">
-                        <img src="/assets/images/qrcode.png" style="width: 300px;height: auto;" />
+                        <img :src="qrCodeUrl" style="width: 300px;height: auto;" />
                     </div>
                 </template>
             </VTooltip>
@@ -50,6 +50,7 @@
 
 <script setup>
 import { ref, onMounted } from 'vue';
+import qrCodeUrl from '~/assets/images/qrcode.png';
 
 const { t } = useI18n();
 const currentCopyright = ref('');
